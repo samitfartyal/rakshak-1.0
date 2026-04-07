@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cases | Rakshak - Parent Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="parent.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">Rakshak</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="report.html">Report Missing</a></li>
+            <li><a href="dashboard.html" class="active">My Cases</a></li>
+            <li><a href="../index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <main class="portal-container">
+        <div class="portal-header">
+            <h1>My Cases</h1>
+            <p>Track your missing child reports</p>
+        </div>
+
+        <div class="case-search">
+            <input type="text" id="caseSearch" placeholder="Search by Case ID...">
+            <button id="searchBtn" class="btn btn-secondary">Search</button>
+        </div>
+
+        <div id="casesList" class="cases-grid">
+            <div class="loading">Loading your cases...</div>
+        </div>
+
+        <div id="caseDetail" class="case-detail hidden">
+            <button class="back-btn" onclick="ParentDashboard.hideDetail()">← Back to Cases</button>
+            <div class="detail-content">
+                <div class="detail-header">
+                    <h2 id="detailName"></h2>
+                    <span id="detailStatus" class="status-badge"></span>
+                </div>
+                <div class="detail-case-id">Case ID: <span id="detailCaseId"></span></div>
+                
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <h3>Child Information</h3>
+                        <p><strong>Age:</strong> <span id="detailAge"></span></p>
+                        <p><strong>Gender:</strong> <span id="detailGender"></span></p>
+                        <p><strong>Missing Since:</strong> <span id="detailDate"></span></p>
+                        <p><strong>Clothing:</strong> <span id="detailClothing"></span></p>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Location</h3>
+                        <p><strong>Last Seen:</strong> <span id="detailLocation"></span></p>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Contact</h3>
+                        <p><strong>Parent:</strong> <span id="detailParent"></span></p>
+                        <p><strong>Phone:</strong> <span id="detailPhone"></span></p>
+                    </div>
+                </div>
+
+                <div id="matchSection" class="match-section hidden">
+                    <h3>🎉 Possible Match Found!</h3>
+                    <div class="match-card">
+                        <p>A found child matches your case. Contact information:</p>
+                        <p><strong>Finder Name:</strong> <span id="matchFinderName"></span></p>
+                        <p><strong>Finder Phone:</strong> <a id="matchFinderPhone" href=""></a></p>
+                        <button id="confirmMatchBtn" class="btn btn-primary">Confirm Match</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

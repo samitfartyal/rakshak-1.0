@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | Rakshak - Missing Child Registration</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="parent.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">Rakshak</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="report.html" class="active">Report Missing</a></li>
+            <li><a href="dashboard.html">My Cases</a></li>
+            <li><a href="../index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <main class="portal-container">
+        <div class="portal-header">
+            <h1>Report Missing Child</h1>
+            <p>Please provide accurate information to help find your child</p>
+        </div>
+
+        <form id="missingChildForm" class="report-form">
+            <div class="form-section">
+                <h2>👶 Child Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter child's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="1" max="18" placeholder="Enter age" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateMissing">Date & Time Missing *</label>
+                        <input type="datetime-local" id="dateMissing" name="dateMissing" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📷 Child Photos (Max 3)</h2>
+                <div class="image-upload-container">
+                    <div class="image-upload-main">
+                        <div class="image-preview-box" id="imagePreviewBox">
+                            <span class="preview-icon">📷</span>
+                            <p class="preview-text">Tap to capture or upload photos</p>
+                        </div>
+                        <input type="file" id="childImages" name="childImages" accept="image/*" multiple capture="environment">
+                    </div>
+                    <div class="image-actions">
+                        <button type="button" id="openCameraBtn" class="action-btn-small">
+                            📸 Open Camera
+                        </button>
+                        <button type="button" id="uploadFileBtn" class="action-btn-small">
+                            📁 Upload Photos
+                        </button>
+                    </div>
+                    <div id="imagePreview" class="image-preview-grid"></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📍 Last Seen Location</h2>
+                <div class="form-group">
+                    <label for="lastSeenAddress">Address</label>
+                    <input type="text" id="lastSeenAddress" name="lastSeenAddress" placeholder="Enter last known location">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lastSeenLat">Latitude</label>
+                        <input type="text" id="lastSeenLat" name="lastSeenLat" readonly placeholder="Auto-detect">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastSeenLng">Longitude</label>
+                        <input type="text" id="lastSeenLng" name="lastSeenLng" readonly placeholder="Auto-detect">
+                    </div>
+                </div>
+                <button type="button" id="getLocation" class="btn btn-secondary">
+                    📍 Get Current Location
+                </button>
+            </div>
+
+            <div class="form-section">
+                <h2>👕 Description</h2>
+                <div class="form-group">
+                    <label for="clothingDescription">Clothing Description *</label>
+                    <textarea id="clothingDescription" name="clothingDescription" rows="3" placeholder="Describe what the child was wearing (color, type of clothes, etc.)" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="uniqueIdentifiers">Unique Identifiers</label>
+                    <textarea id="uniqueIdentifiers" name="uniqueIdentifiers" rows="3" placeholder="Birth marks, scars, tattoos, special features, etc."></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>👤 Parent Contact Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parentName">Parent Name *</label>
+                        <input type="text" id="parentName" name="parentName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="alternateContact">Alternate Contact</label>
+                        <input type="tel" id="alternateContact" name="alternateContact" placeholder="Alternate phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Your Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📝 Additional Information</h2>
+                <div class="form-group">
+                    <label for="additionalNotes">Any Other Details</label>
+                    <textarea id="additionalNotes" name="additionalNotes" rows="3" placeholder="Any other information that might help find the child..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    🚨 Submit Report
+                </button>
+            </div>
+        </form>
+
+        <div id="caseResult" class="case-result hidden">
+            <div class="success-icon">✓</div>
+            <h2>Report Submitted Successfully!</h2>
+            <p>Your Case ID:</p>
+            <div class="case-id" id="generatedCaseId">---</div>
+            <p class="case-note">Please save this Case ID for future reference</p>
+            <div class="result-actions">
+                <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+                <button onclick="location.reload()" class="btn btn-secondary">Report Another</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="parent.js"></script>
+</body>
+</html>

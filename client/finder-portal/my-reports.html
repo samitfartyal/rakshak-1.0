@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports | Rakshak - Finder Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="finder.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">Rakshak</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="upload.html">Found Child</a></li>
+            <li><a href="my-reports.html" class="active">My Reports</a></li>
+            <li><a href="../index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <main class="portal-container">
+        <div class="portal-header">
+            <h1>My Reports</h1>
+            <p>Track your submitted found child reports</p>
+        </div>
+
+        <div id="reportsList" class="reports-grid">
+            <div class="loading">Loading reports...</div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script>
+        const FinderReports = {
+            async init() {
+                await this.loadReports();
+            },
+
+            async loadReports() {
+                const container = document.getElementById('reportsList');
+                
+                try {
+                    const response = await Api.request('/finder');
+                    const reports = response.data;
+
+                    if (reports.length === 0) {
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <p>No reports found</p>
+                                <a href="upload.html" class="btn btn-primary">Report Found Child</a>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    container.innerHTML = reports.map(report => `
+                        <div class="report-card">
+                            <div class="report-image">
+                                ${report.images?.[0] ? `<img src="${report.images[0]}" alt="Found Child">` : '<div class="no-image">📷</div>'}
+                            </div>
+                            <div class="report-info">
+                                <p class="case-id">${report.caseId}</p>
+                                <p class="report-date">Found: ${new Date(report.timeFound).toLocaleDateString()}</p>
+                                <p class="report-location">📍 ${report.foundLocation?.address || 'Location not specified'}</p>
+                                <span class="status-badge status-${report.status.toLowerCase()}">${report.status}</span>
+                            </div>
+                            ${report.matchedWith ? `
+                                <div class="match-info">
+                                    <p>🎉 Match Found!</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                } catch (error) {
+                    container.innerHTML = '<div class="error">Could not load reports</div>';
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => FinderReports.init());
+    </script>
+</body>
+</html>

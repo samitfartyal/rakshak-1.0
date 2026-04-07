@@ -1,0 +1,27 @@
+{
+  "name": "rakshak-safety-app",
+  "version": "1.0.0",
+  "description": "AI-Powered Women & Child Safety Web Application",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "client": "echo 'Opening client folder' && start .\\client\\index.html"
+  },
+  "keywords": [
+    "safety",
+    "women-safety",
+    "sos",
+    "emergency",
+    "ai-assistant"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "openai": "^4.24.1"
+  }
+}

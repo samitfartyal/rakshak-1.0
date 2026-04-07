@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Rakshak</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">Rakshak</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sos.html">SOS</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+        </ul>
+    </nav>
+
+    <main class="settings-container">
+        <div class="settings-header">
+            <h1>Settings</h1>
+            <p>Customize your safety preferences</p>
+        </div>
+
+        <form id="settingsForm" class="settings-form">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-group">
+                    <label for="userName">Your Name</label>
+                    <input type="text" id="userName" name="userName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="emergencyContact">Emergency Contact Number</label>
+                    <input type="tel" id="emergencyContact" name="emergencyContact" placeholder="Enter phone number">
+                    <small>This number will be contacted in emergencies</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>SOS Triggers</h2>
+                <div class="form-group toggle-group">
+                    <div class="toggle-info">
+                        <label for="shakeDetection">Shake Detection</label>
+                        <small>Trigger SOS by shaking phone</small>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="shakeDetection" name="shakeDetection" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group toggle-group">
+                    <div class="toggle-info">
+                        <label for="tapDetection">Tap Detection</label>
+                        <small>Trigger SOS by 4 rapid taps</small>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="tapDetection" name="tapDetection" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="tapCount">Tap Count Required</label>
+                    <select id="tapCount" name="tapCount">
+                        <option value="3">3 Taps</option>
+                        <option value="4" selected>4 Taps</option>
+                        <option value="5">5 Taps</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Emergency Number</h2>
+                <div class="form-group">
+                    <label for="emergencyNumber">Quick Dial Number</label>
+                    <input type="tel" id="emergencyNumber" name="emergencyNumber" value="112">
+                    <small>Default: 112 (Police Emergency)</small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <button type="button" id="testSos" class="btn btn-secondary">Test SOS</button>
+            </div>
+        </form>
+
+        <div class="settings-info">
+            <div class="info-card">
+                <h3>🔒 Privacy Note</h3>
+                <p>Your data is stored securely and only used for emergency purposes. Location is shared only when SOS is activated.</p>
+            </div>
+            <div class="info-card">
+                <h3>📱 Permissions</h3>
+                <p>Please enable location access for accurate emergency response. Motion sensors are used for shake detection.</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="floating-sos">
+        <a href="sos.html" class="sos-btn">
+            <span>SOS</span>
+        </a>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

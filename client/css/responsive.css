@@ -1,0 +1,320 @@
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: var(--dark-secondary);
+    flex-direction: column;
+    padding: 1rem;
+    gap: 0.5rem;
+    transform: translateY(-150%);
+    transition: var(--transition);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-links.show {
+    transform: translateY(0);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  main {
+    padding: 5rem 1rem 1rem;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    justify-content: center;
+  }
+
+  .trust-indicators {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .floating-card {
+    display: none;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .features-grid,
+  .tips-container,
+  .portal-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .portal-icon {
+    font-size: 3rem;
+  }
+
+  .portal-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .sos-container {
+    padding: 5rem 1rem 1rem;
+  }
+
+  .sos-instructions h1 {
+    font-size: 1.75rem;
+  }
+
+  .sos-button {
+    width: 180px;
+    height: 180px;
+  }
+
+  .sos-text {
+    font-size: 2.5rem;
+  }
+
+  .emergency-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .action-btn {
+    justify-content: center;
+  }
+
+  .location-display {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .chat-container {
+    padding: 5rem 0.5rem 1rem;
+  }
+
+  .chat-header {
+    padding: 0.75rem;
+  }
+
+  .ai-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .ai-info h2 {
+    font-size: 1rem;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+
+  .quick-actions {
+    justify-content: flex-start;
+  }
+
+  .chat-input-container {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  #chatInput {
+    padding: 0.75rem;
+  }
+
+  .send-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .settings-container {
+    padding: 5rem 1rem 1rem;
+  }
+
+  .settings-form {
+    padding: 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .floating-sos {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .sos-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 0.85rem;
+  }
+
+  .footer {
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+  }
+
+  .portal-container {
+    padding: 5rem 1rem 1rem;
+  }
+
+  .portal-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .report-form {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .image-preview-box {
+    height: 250px;
+  }
+
+  .image-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .action-btn-small {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .missing-child-section {
+    padding: 2rem 1rem;
+  }
+
+  .missing-child-section .section-title {
+    font-size: 1.75rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .case-detail {
+    padding: 1.5rem;
+  }
+
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .detail-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .match-img img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .reports-grid,
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-section {
+    padding: 1.5rem;
+  }
+
+  .case-search {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .sos-button {
+    width: 150px;
+    height: 150px;
+  }
+
+  .sos-text {
+    font-size: 2rem;
+  }
+
+  .sos-hint {
+    font-size: 0.75rem;
+  }
+
+  .trigger-info ul {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

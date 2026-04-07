@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Emergency | Rakshak</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">Rakshak</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sos.html" class="active">SOS</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    <main class="sos-container">
+        <div class="sos-instructions">
+            <h1>Emergency SOS</h1>
+            <p class="instruction-text">
+                <span class="method">Tap 4 times</span> anywhere on screen<br>
+                or press the SOS button below
+            </p>
+            <p class="tap-counter">Taps: <span id="tapCount">0</span>/4</p>
+        </div>
+
+        <div class="sos-button-container">
+            <button id="sosBtn" class="sos-button">
+                <span class="sos-text">SOS</span>
+                <span class="sos-hint">Press to activate</span>
+            </button>
+            <div class="sos-pulse"></div>
+        </div>
+
+        <div id="locationDisplay" class="location-display">
+            <span class="location-icon">📍</span>
+            <span class="location-text">Fetching location...</span>
+        </div>
+
+        <div class="emergency-actions">
+            <button id="callEmergency" class="action-btn call-btn" disabled>
+                <span>📞</span> Call 112
+            </button>
+            <button id="shareLocation" class="action-btn share-btn" disabled>
+                <span>📤</span> Share Location
+            </button>
+        </div>
+
+        <div class="trigger-info">
+            <h3>Trigger Methods:</h3>
+            <ul>
+                <li>👆 Tap screen 4 times quickly</li>
+                <li>📱 Shake your phone vigorously</li>
+                <li>🛑 Press SOS button above</li>
+            </ul>
+        </div>
+    </main>
+
+    <div id="alertModal" class="modal">
+        <div class="modal-content alert-modal">
+            <div class="alert-icon">🚨</div>
+            <h2>Emergency Activated!</h2>
+            <p>Your location is being shared.</p>
+            <p class="alert-timer">Calling emergency services in <span id="countdown">3</span>...</p>
+            <button id="cancelAlert" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <div class="floating-sos">
+        <a href="sos.html" class="sos-btn active">
+            <span>SOS</span>
+        </a>
+    </div>
+
+    <script src="js/location.js"></script>
+    <script src="js/tapDetection.js"></script>
+    <script src="js/shake.js"></script>
+    <script src="js/sos.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>
